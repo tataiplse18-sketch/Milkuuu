@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "DairyProfile": {
+      "title": "DairyProfile",
+      "description": "Tenant dairy business profile, milk rates, and setup status stored at /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "dairyName": { "type": "string", "description": "Name of the dairy business." },
+        "ownerName": { "type": "string", "description": "Owner full name." },
+        "phone": { "type": "string", "description": "Owner contact phone number." },
+        "address": { "type": "string", "description": "Dairy business address." },
+        "cowRate": { "type": "number", "description": "Current Cow milk rate per liter in INR." },
+        "buffaloRate": { "type": "number", "description": "Current Buffalo milk rate per liter in INR." },
+        "mixedRate": { "type": "number", "description": "Current Mixed milk rate per liter in INR." },
+        "setupCompleted": { "type": "boolean", "description": "Whether initial wizard was completed or skipped." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "dairyName", "cowRate", "buffaloRate", "mixedRate", "setupCompleted", "createdAt", "updatedAt"]
+    },
+    "MilkRateEntry": {
+      "title": "MilkRateEntry",
+      "description": "Historical milk rate entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "milkType": { "type": "string", "enum": ["COW", "BUFFALO", "MIXED"] },
+        "pricePerLiter": { "type": "number" },
+        "effectiveDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "milkType", "pricePerLiter", "effectiveDate", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Dairy customer account with schedule, billing model, and soft-delete support.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "dailyQuantity": { "type": "number" },
+        "milkType": { "type": "string", "enum": ["COW", "BUFFALO", "MIXED"] },
+        "deliverySchedule": { "type": "string", "enum": ["MORNING", "EVENING", "BOTH"] },
+        "billingModel": { "type": "string", "enum": ["PREPAID", "POSTPAID"] },
+        "active": { "type": "boolean" },
+        "startDate": { "type": "string" },
+        "deletedAt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "dailyQuantity", "milkType", "deliverySchedule", "billingModel", "active", "startDate", "createdAt", "updatedAt"]
+    },
+    "Delivery": {
+      "title": "Delivery",
+      "description": "Milk delivery or ledger debit event with frozen price_at_time.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "date": { "type": "string" },
+        "shift": { "type": "string", "enum": ["MORNING", "EVENING"] },
+        "quantity": { "type": "number" },
+        "priceAtTime": { "type": "number" },
+        "type": { "type": "string", "enum": ["REGULAR", "INITIAL_DUES", "EXTRA", "ADJUSTMENT"] },
+        "delivered": { "type": "boolean" },
+        "milkType": { "type": "string", "enum": ["COW", "BUFFALO", "MIXED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "date", "shift", "quantity", "priceAtTime", "type", "delivered", "milkType", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Customer payment or credit ledger event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "INITIAL_DEPOSIT", "ADJUSTMENT"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerId", "amount", "date", "mode", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Dairy business expense entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "enum": ["FODDER", "FUEL", "ELECTRICITY", "STAFF_SALARY", "RENT", "OTHER"] },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amount", "category", "date", "createdAt", "updatedAt"]
+    },
+    "InventoryDay": {
+      "title": "InventoryDay",
+      "description": "Daily milk collection log for morning and evening shifts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "morningCollected": { "type": "number" },
+        "eveningCollected": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "morningCollected", "eveningCollected", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/DairyProfile" },
+      "description": "Owner dairy profile and current milk rates."
+    },
+    "/users/{userId}/rateHistory/{rateId}": {
+      "schema": { "$ref": "#/entities/MilkRateEntry" },
+      "description": "Audit log of milk rate changes."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customers managed by this dairy owner."
+    },
+    "/users/{userId}/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/Delivery" },
+      "description": "Deliveries and opening/adjustment debit ledger entries."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payments and opening/adjustment credit ledger entries."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Daily dairy operational expenses."
+    },
+    "/users/{userId}/inventory/{dateKey}": {
+      "schema": { "$ref": "#/entities/InventoryDay" },
+      "description": "Daily morning and evening milk collection stock records."
+    }
+  }
+}

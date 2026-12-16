@@ -1,0 +1,6 @@
+{
+  "name": "DairyLedger",
+  "description": "Offline-first milk delivery and customer bookkeeping ledger for dairy owners and milk deliverers in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
